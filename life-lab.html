@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f6ff">
+<meta name="description" content="翰林 iEnglish 國二上 U5、U6 與 Review III 互動自學。練習單字、文法、聽力、閱讀和生活溝通。">
+<title>英語生活任務所｜國二上 U5・U6</title>
+<style>
+:root {
+  --canvas:#f6f6ff; --ink:#222341; --muted:#555871; --line:#dddef0; --white:#fff;
+  --purple:#4b3ab4; --purple-deep:#302478; --purple-light:#eeebff;
+  --mint:#cff5e7; --peach:#ffdfcf; --lilac:#eae0ff;
+  --ok:#0a5c42; --ok-bg:#e5f9ef; --wrong:#8c350d; --wrong-bg:#fff0e4;
+  --display:"Avenir Next","Trebuchet MS","PingFang TC","Microsoft JhengHei",sans-serif;
+  --body:"Avenir Next","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+* {box-sizing:border-box}
+html {scroll-padding-top:18px}
+body {margin:0;background:var(--canvas);color:var(--ink);font:16px/1.65 var(--body)}
+a {color:inherit}
+button,input,textarea,select {font:inherit;color:inherit}
+button {cursor:pointer}
+button:disabled {cursor:default}
+:focus-visible {outline:3px solid #7765e5;outline-offset:4px}
+[hidden] {display:none!important}
+.shell {width:min(1110px,calc(100% - 52px));margin-inline:auto}
+.skip {position:fixed;top:8px;left:8px;z-index:1;transform:translateY(-150%);background:white;padding:8px}
+.skip:focus {transform:none}
+.sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.top {background:white;border-bottom:1px solid var(--line)}
+.top-inner {min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand {text-decoration:none;display:inline-flex;align-items:center;gap:11px;font-weight:800;line-height:1.2;white-space:nowrap}
+.brand small {display:block;font-size:.70rem;letter-spacing:.145em;color:var(--purple);margin-top:3px}
+.logo {width:41px;height:41px;display:grid;place-content:center;grid-auto-flow:column;background:var(--purple-deep);color:white;border-radius:13px;font:800 1.45rem var(--display);align-items:baseline}
+.logo span {color:#a8efce}
+.top-nav {display:flex;gap:7px;flex-wrap:wrap}
+.top-nav a {text-decoration:none;padding:8px 11px;border-radius:9px;color:var(--muted);font-size:.9rem;font-weight:650}
+.top-nav a[aria-current],.top-nav a:hover {color:var(--purple-deep);background:var(--purple-light)}
+main {padding-block:34px 48px;min-height:65vh}
+main:focus {outline:none}
+h1,h2,h3,h4,p {margin:0}
+h1,h2,h3,h4 {font-family:var(--display);line-height:1.25}
+h1 {font-size:clamp(2.1rem,5.5vw,4.2rem);font-weight:850;letter-spacing:-.035em}
+h2 {font-size:clamp(1.45rem,3vw,2.15rem);letter-spacing:-.02em}
+h3 {font-size:1.22rem}
+h4 {font-size:1.05rem}
+.lead {color:var(--muted);font-size:1.05rem;margin-top:10px}
+.kicker {font-weight:800;color:var(--purple-deep);font-size:.9rem;letter-spacing:.07em}
+.hero {background:#332781;color:white;border-radius:24px;padding:clamp(25px,5.4vw,61px);display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(22px,5vw,66px);align-items:center;overflow:hidden}
+.hero .kicker {color:#c9c1ff;margin-bottom:13px}
+.hero p:not(.kicker) {color:#eeeaff;margin-top:14px;max-width:33ch}
+.hero .actions {margin-top:23px}
+.hero .btn {background:#d9f8ea;color:#173b2e;border-color:#d9f8ea}
+.hero .btn:hover {background:#f1fffa}
+.ticket {color:var(--ink);background:#fbfbff;border-radius:16px;overflow:hidden;transform:rotate(2.3deg);box-shadow:8px 9px 0 #5043a2;border:1px solid #e8e3fc}
+.ticket-header,.ticket-footer {display:flex;justify-content:space-between;gap:10px;padding:12px 16px;font-weight:800;font-size:.84rem}
+.ticket-header {background:var(--mint);color:#164638}
+.ticket-footer {border-top:2px dashed #d9d4ef;color:var(--purple-deep)}
+.ticket-main {padding:17px 17px 20px;display:grid;grid-template-columns:15px 1fr;gap:13px;align-items:stretch}
+.ticket-rail {display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding-block:10px}
+.ticket-rail i {width:11px;height:11px;border:3px solid var(--purple);border-radius:50%;background:#fff}
+.ticket-rail i:nth-child(2) {width:3px;height:auto;border:0;border-radius:0;background:#8a7ddc}
+.ticket-rail i:last-child {background:var(--mint);border-color:#1a7156}
+.ticket-main strong {display:block;font:800 clamp(1.06rem,2.5vw,1.65rem)/1.25 var(--display)}
+.ticket-main span {font-size:.83rem;color:var(--muted)}
+.ticket-copy {display:grid;gap:17px}
+.section-head {margin:35px 0 14px}
+.cards {display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.unit-card {display:flex;flex-direction:column;background:white;border-radius:16px;border:1px solid var(--line);overflow:hidden;text-decoration:none;min-width:0;transition:transform .16s ease,box-shadow .16s ease}
+.unit-card:hover {transform:translateY(-3px);box-shadow:0 8px 24px #30247817}
+.mint {--accent:var(--mint);--accent-ink:#165640}
+.peach {--accent:var(--peach);--accent-ink:#773519}
+.lilac {--accent:var(--lilac);--accent-ink:#4b3078}
+.unit-top {padding:12px 18px;background:var(--accent);color:var(--accent-ink);display:flex;gap:9px;justify-content:space-between;font-weight:800;font-size:.86rem}
+.unit-body {display:grid;gap:8px;padding:19px;flex:1}
+.unit-body .en-title {color:var(--purple-deep);font-weight:800;font-size:1.03rem}
+.unit-body p,.subtle {color:var(--muted)}
+.unit-body .card-link {color:var(--purple-deep);font-weight:800;margin-top:5px}
+.tags {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tag {display:inline-flex;align-items:center;padding:3px 8px;border-radius:6px;background:#f0eff8;color:#3e3d60;font-size:.84rem;font-weight:650}
+.path-strip {display:grid;grid-template-columns:repeat(5,1fr);gap:8px;list-style:none;margin:16px 0 0;padding:0}
+.path-strip li {background:#edebfb;color:var(--purple-deep);padding:10px;border-radius:10px;text-align:center;font-weight:750;font-size:.88rem}
+.page-footer {display:flex;justify-content:space-between;gap:15px;padding-block:17px 25px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
+.btn {min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;border:1px solid var(--purple);background:var(--purple);padding:8px 15px;color:white;font-weight:750;text-decoration:none;line-height:1.35}
+.btn:hover {background:#392987;border-color:#392987}
+.btn.secondary {background:white;color:var(--purple-deep);border-color:#c8c2ed}
+.btn.secondary:hover {background:var(--purple-light)}
+.btn:disabled {opacity:.58}
+.actions {display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.unit-head {display:flex;justify-content:space-between;align-items:center;gap:20px;padding:23px 25px;background:var(--accent);border-radius:16px;margin-bottom:19px}
+.unit-head .kicker {color:var(--accent-ink);margin-bottom:4px}
+.unit-head h1,.simple-page h1 {font-size:clamp(1.85rem,4.6vw,3rem)}
+.unit-head p:last-child {margin-top:6px;color:#3b3c55}
+.unit-head meter {width:100%;min-width:85px}
+.unit-count {text-align:right;white-space:nowrap;color:var(--accent-ink);font-weight:750}
+.unit-layout {display:grid;grid-template-columns:213px minmax(0,1fr);gap:20px;align-items:start}
+.step-nav {display:grid;gap:7px}
+.step-nav a {display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:8px;padding:9px;border-radius:9px;text-decoration:none;border:1px solid transparent;font-size:.94rem;font-weight:750;min-height:48px}
+.step-nav a:hover {background:white}
+.step-nav a[aria-current] {border-color:#d3cef1;background:#eae6fc;color:#33237d}
+.step-num {width:26px;height:26px;border-radius:50%;background:white;display:grid;place-items:center;color:var(--purple-deep);font-size:.82rem}
+.step-done {color:var(--ok);font-size:.88rem}
+.unit-switch {display:flex;gap:6px;flex-wrap:wrap;margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.unit-switch a {font-size:.83rem;font-weight:700;color:var(--purple-deep);padding:5px;text-underline-offset:3px}
+.stage {min-width:0}
+.stage > p.lead {margin-bottom:15px}
+.panel {background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.6vw,24px);min-width:0}
+.panel + .panel,.vertical-gap {margin-top:13px}
+.panel > p,.panel > details,.panel > .actions,.panel > form {margin-top:9px}
+.panel-quiet {background:#f3f0ff}
+.quiz {margin-top:15px}
+.quiz h3 {margin-bottom:8px}
+.quiz h4 {margin:4px 0 13px;font-size:1.1rem}
+.quiz-meta {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.85rem;font-weight:750}
+progress {width:100%;height:9px;accent-color:var(--purple)}
+.feedback {margin:10px 0;padding:10px 12px;border-radius:9px}
+.feedback.good {color:var(--ok);background:var(--ok-bg)}
+.feedback.bad {color:var(--wrong);background:var(--wrong-bg)}
+.feedback strong {display:block}
+.feedback .why {display:block;margin-top:3px}
+.options {display:grid;gap:7px;margin:0 0 12px}
+.option {display:flex;align-items:flex-start;gap:9px;min-height:43px;border:1px solid #dad8ec;border-radius:9px;padding:7px 11px;line-height:1.5}
+.option:has(input:checked) {background:var(--purple-light);border-color:#9c91dc}
+.option input {margin:5px 0 0;accent-color:var(--purple);width:16px;height:16px;flex:none}
+.input {background:white;border:1px solid #b6b5ce;border-radius:8px;min-height:43px;padding:8px 10px;width:min(100%,430px)}
+textarea.input {width:100%;min-height:106px;resize:vertical}
+.form-label {display:block;font-size:.9rem;font-weight:750;margin:0 0 6px}
+.builder {display:flex;gap:6px;flex-wrap:wrap}
+.builder button {background:#f0edff;border:1px solid #cbc3ef;border-radius:7px;padding:7px 10px;min-height:41px}
+.builder button:hover {background:#e4dfff}
+.builder button:disabled {opacity:.48}
+.built {min-height:46px;padding:9px 10px;border:1px dashed #bdb6e1;border-radius:8px;margin:7px 0 9px}
+details summary {cursor:pointer;color:var(--purple-deep);font-weight:800}
+details[open] summary {margin-bottom:8px}
+.dialogue {margin:8px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.dialogue li {display:grid;grid-template-columns:62px 1fr;gap:8px}
+.dialogue b {color:var(--purple-deep)}
+.example-pair {list-style:none;padding:0;margin:10px 0 0;display:grid;gap:7px}
+.example-pair li {display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:0 0 5px}
+.example-pair strong {display:block;color:var(--purple-deep);font-size:.85rem}
+.icon-btn {min-height:38px;padding:3px 9px;border:1px solid #cbc5ed;border-radius:8px;background:#fff;color:var(--purple-deep);font-weight:750;font-size:.84rem}
+.icon-btn:hover {background:#f0ebff}
+.vocab-toolbar {display:grid;grid-template-columns:minmax(130px,1fr) minmax(150px,1fr);gap:11px;margin-top:12px}
+.vocab-toolbar .input {width:100%}
+.vocab-card {display:grid;margin-top:11px;gap:8px}
+.vocab-view {min-height:150px;background:#eeebff;border:1px solid #e3ddfa;border-radius:12px;padding:20px}
+.word {font:800 clamp(1.6rem,5vw,2.5rem)/1.2 var(--display);overflow-wrap:anywhere}
+.word-example {color:var(--muted);margin-top:8px}
+.vocab-steps {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.patterns {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.pattern {padding:15px;background:white;border:1px solid var(--line);border-radius:12px}
+.pattern p {margin-top:7px}
+.rule {font-size:.88rem;color:var(--purple-deep);font-weight:750}
+.segments {display:flex;gap:5px;flex-wrap:wrap;margin-block:9px}
+.segments span {border-radius:6px;padding:4px 8px;background:var(--purple-light);font-weight:800}
+.segments span:nth-child(2) {background:var(--mint)}
+.segments span:nth-child(3) {background:var(--peach)}
+.read-text {font-size:1.04rem;line-height:1.75}
+.read-text p {margin:10px 0}
+mark {background:#eae5fd;border-radius:3px;padding:0 2px;color:inherit}
+.read-tables {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.table-wrap {overflow:auto}
+table {border-collapse:collapse;width:100%;text-align:left;margin-top:10px;font-size:.94rem}
+caption {text-align:left;font-weight:850;color:var(--purple-deep)}
+th,td {border-bottom:1px solid var(--line);padding:8px 9px;vertical-align:top}
+th {background:#f0edff}
+.criteria {display:grid;gap:5px;margin:10px 0}
+.criteria label {display:flex;gap:8px;align-items:baseline}
+.criteria input {accent-color:var(--purple)}
+.simple-page h1 {margin-bottom:8px}
+.simple-page .panel {margin-top:13px}
+.report-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.report-card li {font-size:.91rem;margin-block:6px}
+.report-card ul {padding-left:21px;margin-bottom:0}
+.guide-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.guide-grid .panel {margin-top:0}
+.toast {position:fixed;bottom:12px;right:12px;max-width:min(390px,calc(100% - 24px));padding:10px 14px;color:white;background:#302478;border-radius:9px;z-index:4}
+.results {display:grid;gap:6px}
+.results .score {font:850 2.2rem/1.2 var(--display);color:var(--purple-deep)}
+.results ul {margin:4px 0 7px;padding-left:23px}
+.session-map {border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:10px}
+.session-map table {margin:0;table-layout:fixed;text-align:center}
+.session-map td,.session-map th {padding:7px 4px;overflow-wrap:anywhere}
+.session-map .location {background:#e5f9ef;color:#17543f;font-weight:800}
+.session-map .road {background:#f0edff;color:#40327a;font-weight:700;font-size:.84rem}
+@media (max-width:800px) {
+  .unit-layout {grid-template-columns:1fr;gap:13px}
+  .step-nav {display:flex;flex-wrap:wrap;gap:5px}
+  .step-nav a {display:flex;gap:5px;background:#fff;padding:7px 9px;min-height:42px}
+  .unit-switch {margin-top:8px;padding-top:5px}
+}
+@media (max-width:590px) {
+  .shell {width:calc(100% - 26px)}
+  .top-inner {align-items:flex-start;flex-direction:column;gap:4px;padding-block:9px}
+  .top-nav {gap:2px}
+  .top-nav a {padding:5px 8px}
+  main {padding-top:19px}
+  .hero,.cards,.report-grid,.guide-grid,.patterns,.read-tables {grid-template-columns:1fr}
+  .ticket {transform:none}
+  .hero {border-radius:15px}
+  .section-head {margin-top:24px}
+  .path-strip {grid-template-columns:repeat(3,1fr)}
+  .unit-head {padding:15px;align-items:flex-start;gap:8px}
+  .unit-head p:last-child {font-size:.9rem}
+  .unit-count {font-size:.79rem}
+  .unit-head meter {min-width:48px}
+  .page-footer {flex-direction:column;gap:3px}
+}
+@media (max-width:350px) {.vocab-toolbar {grid-template-columns:1fr}.unit-head {display:block}.unit-count{text-align:left;margin-top:5px}}
+@media (prefers-reduced-motion:reduce) {* {scroll-behavior:auto!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top">
+  <div class="shell top-inner">
+    <a class="brand" href="#home"><span class="logo" aria-hidden="true">E<span>.</span></span><span>英語生活任務所<small>ENGLISH LIFE LAB</small></span></a>
+    <nav class="top-nav" aria-label="主要導覽">
+      <a href="#home" data-nav="home">學習地圖</a>
+      <a href="#progress" data-nav="progress">我的學習</a>
+      <a href="#teacher" data-nav="teacher">教材與課綱</a>
+    </nav>
+  </div>
+</header>
+<main class="shell" id="main" tabindex="-1"></main>
+<footer class="shell page-footer"><span>翰林 iEnglish・八年級上學期・U5／U6／Review III</span><span>進度保存在目前的瀏覽器</span></footer>
+<div id="announcer" class="sr-only" role="status"></div>
+<div id="audio-status" class="toast" role="status" hidden></div>
+<noscript>這個網站需要啟用 JavaScript 才能使用互動練習。</noscript>
+<script>
+const vocab5 = {
+  '交通與搭乘': [
+    ['metro','捷運','We go to the museum by metro.'],['ship','輪船'],['taxi','計程車'],['bike','單車'],['motorcycle','摩托車'],['scooter','機車（速克達）'],['fly','飛行；駕駛飛機','My aunt can fly a plane.'],['take','搭乘','We took a train to Hualien.'],['by','搭乘；藉由某種方式','She goes to work by bus.'],['on foot','步行','The station is close. Let’s go on foot.'],['get off','下車；下飛機','Get off at the next stop.'],['row a boat','划船'],['ride a bike','騎單車'],['drive a car','開車']
+  ],
+  '問路與位置': [
+    ['lost','迷路的','We are lost. Let’s look at the map.'],['map','地圖'],['ask','詢問；請求'],['Excuse me.','請問……；不好意思。','Excuse me. How do I get to the library?'],['straight','直地；直的','Go straight for one block.'],['turn left','向左轉'],['turn right','向右轉'],['along','沿著','Walk along Lake Road.'],['block','街區'],['corner','轉角；角落','The café is on the corner of Hill Street and Lake Road.'],['across from','在……對面','The bank is across from the library.'],['next to','在……旁邊'],['between','在……之間'],['ground','地面'],['sir','先生'],['get','到達','How do we get to the hospital?'],['right','右邊（的）'],['ground floor','英式用語：地面層']
+  ],
+  '城鎮地點': [
+    ['hotel','旅館'],['bank','銀行；河岸','We walked along the river bank.'],['fire station','消防局'],['bus stop','公車站'],['post office','郵局'],['hospital','醫院'],['supermarket','超市'],['police station','警察局'],['movie theater','電影院'],['restaurant','餐廳'],['toy','玩具'],['pool','水池；游泳池']
+  ],
+  '活動與遊記': [
+    ['go jogging','去慢跑'],['go sailing','去玩帆船'],['go surfing','去衝浪'],['go biking','去騎單車'],['go shopping','去購物'],['go mountain climbing','去爬山'],['go swimming','去游泳'],['go sightseeing','去觀光'],['local','當地人；當地的'],['landmark','地標'],['hit','碰撞；打擊'],['sound','聲音'],['bell','鐘；鈴'],['experience','經驗；經歷'],['wonderful','美好的'],['play','戲劇','We saw a play at the theater.'],['around','大約','We got to the park around ten.']
+  ]
+};
+const vocab6 = {
+  '衣物與穿搭': [
+    ['sweater','毛衣'],['glove','手套','I need a new pair of gloves.'],['dress','洋裝；打扮'],['cap','有帽舌的帽子'],['shirt','襯衫'],['belt','腰帶'],['jeans','牛仔褲'],['sock','襪子'],['tie','領帶'],['pants','長褲'],['shoe','鞋子'],['T-shirt','T 恤'],['shorts','短褲'],['hat','帽子'],['coat','大衣；外套'],['skirt','裙子'],['glasses','眼鏡'],['ring','戒指；環'],['pair','一雙；一對','I’ll take two pairs of socks.'],['put on','穿上；戴上'],['take off','脫下','Please take off your shoes.']
+  ],
+  '購物與花費': [
+    ['cost','價錢為；花費金錢','The hat cost me NT$200.'],['price','價格'],['spend','花費時間或金錢','I spent NT$200 on the hat.'],['pay','付費；工資','I paid NT$200 for the hat.'],['take','花費時間','It took me ten minutes to get here.'],['save','節省；存下'],['on sale','特價中','These pants are on sale.'],['expensive','昂貴的'],['cheap','便宜的'],['high','高的'],['low','低的'],['total','總計；總共'],['thousand','千'],['would like','想要'],['change','找零'],['checkout','結帳處'],['in cash','用現金'],['by card','用卡片付款'],['at most','最多'],['second','秒']
+  ],
+  '未來時間': [
+    ['will','將；會','I will visit Grandma tomorrow.'],['tonight','今晚'],['tomorrow','明天'],['this weekend','這個週末'],['next Tuesday','下週二'],['in ten minutes','從現在起十分鐘後'],['two hours later','在所說時間的兩小時後'],['the day after tomorrow','後天']
+  ],
+  '說明文與消費選擇': [
+    ['ugly','醜的'],['funny','滑稽的'],['fast','快的；快地'],['most','大多數的'],['what’s more','而且；此外'],['hurt','傷害'],['come off','從……脫落'],['fast fashion','快時尚'],['environment','環境'],['polyester','聚酯纖維'],['retailer','零售商'],['manufacturer','製造商'],['necessary','必要的']
+  ]
+};
+
+const choice = (area, prompt, options, answer, why) => ({area,prompt,options,answer,why,type:'choice'});
+const fill = (area, prompt, answers, why) => ({area,prompt,answers,why,type:'fill'});
+const order = (area, prompt, parts, why) => ({area,prompt,parts,why,type:'order'});
+const pattern = (title, rule, parts, translation, tip) => ({title,rule,parts,translation,tip});
+const line = (name, text) => ({name,text});
+const units = {
+  u5: {
+    label:'Unit 5', title:'問路與旅行', en:'Find your way', theme:'mint', context:'到陌生的地方，怎麼問路、搭車，再把旅程說清楚？',
+    home:['交通方式','路線與位置','事件排序'],
+    listening:{
+      title:'第一次到鎮上', setup:'Mia 在火車站外找旅館。先猜她會問交通方式、價格，還是地點？',
+      lines:[line('Mia','Excuse me. How do I get to River Hotel?'),line('Ben','Go straight for one block. Turn left at the bank. The hotel is across from a small park.'),line('Mia','Can I go there on foot?'),line('Ben','Yes. It takes about ten minutes.')],
+      quiz:[choice('聽力','Mia 想去哪裡？',['火車站','River Hotel','銀行'],1,'開頭的 How do I get to River Hotel? 說出目的地。'),choice('聽力','Mia 要在哪裡轉彎？',['在銀行左轉','在銀行右轉','在公園右轉'],0,'Turn left at the bank. 注意方向 left 和地標 the bank。'),choice('聽力','Mia 步行大約需要多久？',['5 分鐘','20 分鐘','10 分鐘'],2,'about ten minutes 表示「大約十分鐘」。')],
+      sound:'一般陳述句常用降調。Yes/No 問句常用升調，跟讀時注意區別。',
+      examples:[['The hotel is across from the park.','↘'],['Can I go there on foot?','↗']]
+    },
+    vocabulary:vocab5,
+    patterns:[
+      pattern('問交通方式','How + do / does / did + 主詞 + go to + 地點?', ['How','did','Ivy','go to the library?'],'Ivy 是怎麼去圖書館的？','用 did 問過去時，後面接原形 go。回答可用 went。'),
+      pattern('用 by 表示交通方式','主詞 + go / goes / went + 地點 + by + 交通工具', ['Ivy','went to the library','by bus.'],'Ivy 搭公車去圖書館。','by bus 不加 a。步行用 on foot。'),
+      pattern('用動詞描述移動','主詞 + take / ride / drive + 交通工具 + to + 地點', ['We','took a train','to Hualien.'],'我們搭火車去花蓮。','過去式：take → took、ride → rode、drive → drove、walk → walked。'),
+      pattern('問路、指路、說位置','How do I get to …? / 原形動詞開頭給指示', ['Turn left','at the bank.','The park is on your right.'],'在銀行左轉。公園在你的右手邊。','at + 地標，on + 街名。across from 是在對面，next to 是在旁邊，between A and B 是在兩者之間。')
+    ],
+    practice:[
+      choice('交通句型','How ___ Ray go to the museum yesterday?',['does','did','is'],1,'yesterday 是過去，問句用 did + 原形 go。'),
+      choice('交通句型','Nina goes to school ___. She lives next door.',['by foot','on feet','on foot'],2,'on foot 是「步行」的固定用法。'),
+      fill('過去式','Last Sunday we ___ (ride) our bikes to the lake.',['rode'],'ride 的過去式是 rode。'),
+      order('問路句型','重組句子：請問，我要怎麼去郵局？',['Excuse me,','how do I','get to','the post office?'],'How do I get to + 地點？'),
+      choice('指路與位置','The two stores face each other on different sides of the road. The toy store is ___ the bank.',['across from','next to','between'],0,'face each other / different sides 提示兩家店在馬路兩側相對。'),
+      fill('過去式','Dad ___ (drive) us to the station last night.',['drove'],'drive 的過去式是 drove。'),
+      order('指路與位置','重組句子：在第二街右轉。',['Turn','right','on','Second Street.'],'Turn right on + 街名，表示在該街轉彎。'),
+      choice('交通句型','I ___ a taxi to the hotel yesterday.',['went by','took','take'],1,'用 took a taxi；也可說 went to the hotel by taxi。'),
+      fill('指路與位置','The café is ___ the bank and the toy store.（在兩者之間）',['between'],'between A and B 表示在 A 和 B 之間。')
+    ],
+    reading:{
+      title:'A Morning in Yilan', strategy:'先找表示先後順序的字，再掃讀地點、時間與活動。看到長句時，可以先圈出交通方式。',
+      paragraphs:[
+        'Last Sunday, Zoey and her cousin spent a morning in Yilan. First, they took a train to Luodong. Then they walked to a park near the station and went jogging.',
+        'After that, they took a bus to a bookstore on Green Road. The store was across from a post office. Finally, they had lunch near the bookstore before taking the train home.'
+      ],
+      quiz:[choice('閱讀','兩人到羅東之後，先做了什麼？',['去書店','到公園慢跑','在書店旁吃午餐'],1,'First 是搭火車到羅東，接著 Then 說他們走到公園慢跑。'),choice('閱讀','哪個線索能幫忙找到書店？',['It was across from a post office.','It was next to the station.','It was behind the park.'],0,'across from a post office 說明書店在郵局對面。'),order('事件排序','將四件事按照發生順序排列。',['Take a train.','Go jogging.','Visit a bookstore.','Have lunch.'],'依照 First、Then、After that、Finally，把事件依序串起來。')]
+    },
+    task:{
+      title:'傳一則英語路線訊息', intro:'新同學在校門口，想去你熟悉的地方。給他一段能照著走的英語指引。', goal:'用 3 至 4 句寫下：目的地、交通方式或步行、至少兩步指路。寫完自己念一遍，或請同學照你的指示找路。',
+      frame:'You can go to ___ on foot / by ___. Go straight for ___. Turn ___ at ___. It’s ___.',
+      model:'You can go to the library on foot. Go straight for one block. Turn left at the bank. The library is next to the post office.',
+      checks:['我說清楚目的地與交通方式。','我按順序給了兩步指示。','我用一個地標或位置片語讓同學確認。']
+    },
+    challenge:[
+      choice('字詞','「郵局」的英文怎麼說？',['police station','post office','fire station'],1,'post office 是郵局，police station 是警察局。'),
+      fill('字詞','We’re at the bus stop. Let’s look at the ___ to find our way.（地圖）',['map'],'map 表示地圖。'),
+      fill('字詞','Please ___ at Sunny Station.（下車）',['get off'],'get off 表示下車，get on 表示上車。'),
+      choice('交通句型','How ___ your brother usually go to school?',['do','did','does'],2,'usually 描述習慣，your brother 用 does。'),
+      choice('交通句型','They went to the park ___ bike.',['by','on','with'],0,'by + 交通工具，通常不加冠詞。'),
+      fill('過去式','I ___ (take) the metro to the concert last night.',['took'],'take 的過去式是 took。'),
+      order('問路句型','重組句子：我怎麼去警察局？',['How do I','get to','the police','station?'],'get to + 地點，表示「到達」。'),
+      choice('指路與位置','Go straight for two blocks. Turn right ___ the hospital.',['to','at','by'],1,'用 at + 地標指出在哪裡轉彎。'),
+      fill('指路與位置','The supermarket is ___ ___ the hotel.（在旅館對面）',['across from'],'across from 表示在……對面。'),
+      choice('溝通應用','同學問 How did you get here? 你要說昨天是走來的。',['I got here on foot.','I go here by foot.','I get here on foot every day.'],0,'用 got 說明過去的移動，on foot 表示步行。'),
+      choice('閱讀','First, we walked to the park. Then, we went to a pool. Finally, we ate lunch. 哪件事發生在中間？',['Walk to the park.','Eat lunch.','Go to a pool.'],2,'Then 引出第二件事。'),
+      choice('文化理解','在英式樓層用語中，從 ground floor 上一層會到哪裡？',['The basement.','The first floor.','The second floor.'],1,'在英式樓層用法中，ground floor 是地面層，其上一層稱 first floor。')
+    ]
+  },
+  u6: {
+    label:'Unit 6', title:'購物與消費選擇', en:'Shop with a plan', theme:'peach', context:'下次要買什麼？在預算內挑衣物，還要想一想自己真的需要什麼。',
+    home:['衣物與量詞','未來計畫','時間與金錢'],
+    listening:{
+      title:'一份實用的禮物', setup:'Noah 要在預算內買禮物。先看題目，你需要聽出想買的物品、金額和付款方式。',
+      lines:[line('Noah','I am looking for a gift for my sister. How much does this scarf cost?'),line('Clerk','It costs three hundred dollars. These gloves are on sale, too. One pair costs one hundred and twenty dollars.'),line('Noah','My sister already has a scarf. I’ll take two pairs of gloves.'),line('Clerk','The total is two hundred and forty dollars. Would you like to pay in cash or by card?'),line('Noah','By card, please.')],
+      quiz:[choice('聽力','Noah 最後買了什麼？',['一條圍巾','一雙手套','兩雙手套'],2,'注意 I’ll take two pairs of gloves. 表示最後決定買的東西。'),choice('聽力','一雙手套多少錢？',['NT$120','NT$240','NT$300'],0,'One pair costs one hundred and twenty dollars. NT$240 是買兩雙的總額。'),choice('聽力','Noah 怎麼付款？',['現金','刷卡','店員沒有問'],1,'By card, please. 表示要用卡片付款。')],
+      sound:'一般 Wh- 問句常用降調。二選一問句通常在第一個選項升調，最後一個選項降調。',
+      examples:[['How much does this scarf cost?','↘'],['Would you like to pay in cash or by card?','in cash ↗　by card ↘']]
+    },
+    vocabulary:vocab6,
+    patterns:[
+      pattern('衣物的量詞','a pair of / two pairs of + 成對衣物（複數）',['I’ll take','two pairs of','gloves.'],'我要買兩雙手套。','pants、jeans、shorts、glasses 等常以複數形式出現。數量多於一時，pair 變成 pairs。'),
+      pattern('說明未來、當下決定','主詞 + will / won’t + 原形動詞；Will + 主詞 + 原形動詞?',['I','will','pay by card.'],'我會刷卡付錢。','will 不隨人稱改變。will not = won’t，I will = I’ll。Will you …? 可用 Yes, I will. 或 No, I won’t. 回答。'),
+      pattern('說明已安排的計畫','主詞 + am / is / are + going to + 原形動詞',['We','are going to','visit the market tomorrow.'],'我們明天打算去市場。','What are you going to do tomorrow? 用來詢問計畫。will 和 be going to 有時都能表達未來，先看語境和題目要求。'),
+      pattern('問價格：cost','物品 + cost(s) +（人）+ 金額',['The jacket','cost','me NT$450.'],'那件夾克花了我 450 元。','用 How much does/did it cost? 詢問價格。cost 的過去式仍是 cost。'),
+      pattern('說花錢：spend / pay','人 + spend + 金額 + on + 物品；人 + pay + 金額 + for + 物品',['I','spent NT$450 on','the jacket.'],'我花了 450 元買那件夾克。','同一件事也可說 I paid NT$450 for the jacket. 兩個介系詞不能互換。'),
+      pattern('說耗時：take / spend','It + take + 人 + 時間 + to V；人 + spend + 時間 + V-ing',['It','took me 20 minutes','to walk there.'],'我走到那裡花了 20 分鐘。','同一件事也可說 I spent 20 minutes walking there. 問時間長度用 How long。')
+    ],
+    practice:[
+      choice('衣物量詞','I need two ___ of socks.',['pair','pairs','a pair'],1,'數量 two 之後用複數 pairs，socks 也維持複數。'),
+      fill('未來式','It’s cold. I will ___ (wear) my coat.',['wear'],'will 後接原形動詞。'),
+      choice('未來式','We already made a plan. We ___ visit the market next Saturday.',['is going to','are going to','are go to'],1,'主詞 We 搭配 are，going to 後接原形 visit。'),
+      order('未來式','重組句子：你今晚會穿那件毛衣嗎？',['Will','you','wear that sweater','tonight?'],'Will + 主詞 + 原形動詞，時間放句尾。'),
+      choice('花費金錢','My new shoes ___ me NT$800 yesterday.',['spent','paid','cost'],2,'主詞是物品 shoes，後面有金額，用 cost。過去式也是 cost。'),
+      fill('花費金錢','Lily paid NT$290 ___ the ring.',['for'],'pay + 金額 + for + 物品。'),
+      fill('花費金錢','Marco spent NT$50 ___ a drink.',['on'],'spend + 金額 + on + 物品。'),
+      choice('花費時間','It took them 30 minutes ___ to the park.',['walking','to walk','walk'],1,'句型 It took + 人 + 時間 + to V。'),
+      fill('花費時間','I spent two hours ___ (shop) for a jacket.',['shopping'],'spend + 時間 + V-ing。shop 加 -ing 時雙寫 p。'),
+      choice('花費時間','Which question asks about the time needed to get to the store?',['How much did you pay?','What time did you leave?','How long did it take you to get there?'],2,'How long 問花多久，What time 問幾點。')
+    ],
+    reading:{
+      title:'Before You Buy Another T-shirt', strategy:'把「價格」「工人」「環境」「我的行動」分開做筆記。however 後面常出現轉折，what’s more 補充另一個重點。',
+      paragraphs:[
+        'A new T-shirt at a low price can look like a good deal. However, a low price does not tell the whole story.',
+        'Some workers who make cheap clothes work long hours for low pay. What’s more, tiny pieces of plastic can come off some clothes when we wash them. These pieces can end up in rivers and the sea.',
+        'You can wear the clothes you already have, fix an old shirt, or look for second-hand clothes. Before you shop, ask yourself, “Do I really need it?”'
+      ],
+      quiz:[choice('閱讀','哪一項同時整理出第二段的兩個重點？',['低工資與衣物洗滌造成的污染','顏色與尺寸','折扣與付款方式'],0,'第二段以低工資說明對工人的影響，接著補充微小塑膠碎片可能進入河海。'),choice('閱讀','What’s more 在第二段做什麼？',['交代時間順序','補充另一個問題','提出相反觀點'],1,'前句是工人處境，What’s more 再補上環境問題。'),choice('閱讀','作者最後希望讀者做什麼？',['只買最便宜的衣服','每次購物都用現金','買之前先想自己是否真的需要'],2,'末段用 Do I really need it? 引導讀者檢視購買需求。')]
+    },
+    task:{
+      title:'寫一張有理由的購物清單', intro:'週末有一場戶外活動。你有 NT$450，可買襪子 NT$120、外套 NT$400、帽子 NT$200，也可用家裡已有的衣物。', goal:'用 3 至 4 句寫購物計畫：準備買什麼、要花多少、對另一樣物品怎麼決定與理由。用英語把計畫念給同學聽。',
+      frame:'I’m going to ___. It will cost ___. I’ll spend ___ on ___. I won’t buy ___ because ___.',
+      model:'I’m going to buy a pair of socks and a cap. They will cost NT$320 in total. I won’t buy a coat because I already have one.',
+      checks:['我用 be going to 或 will 說明計畫。','我寫出衣物和金額，總額在預算內。','我用 because 解釋一個購買或延後購買的理由。']
+    },
+    challenge:[
+      choice('字詞','The pants are on sale today. on sale 是什麼意思？',['已售完','只能用現金買','特價中'],2,'on sale 表示商品正在特價。'),
+      fill('字詞','I gave the clerk NT$500. Here is my ___: NT$50.（找零）',['change'],'change 在結帳時表示找零。'),
+      choice('衣物量詞','哪個說法表示「兩雙手套」？',['two pairs of gloves','two pair of glove','two gloves'],0,'兩雙用 two pairs of gloves，two gloves 表示兩隻手套。'),
+      order('未來式','重組句子：他們下個月將拜訪台南。',['They','will','visit Tainan','next month.'],'主詞 + will + 原形動詞。'),
+      fill('未來式','My friends ___ going to go shopping this Friday.',['are'],'My friends 為複數，be 動詞用 are。'),
+      choice('未來式','Will Leo buy the jacket? — No, he ___.',['will','won’t','doesn’t'],1,'Will 問句的否定簡答用 won’t。'),
+      fill('花費金錢','The coat ___ (cost) me NT$600 last week.',['cost'],'last week 要用過去式，cost 的過去式仍為 cost。'),
+      choice('花費金錢','I spent NT$250 ___ the shirt.',['on','for','to'],0,'spend + 金額 + on + 物品。'),
+      fill('花費金錢','I ___ NT$150 for the cap yesterday.（付款，用 pay）',['paid'],'pay 的過去式是 paid，後面用 for 接物品。'),
+      choice('花費時間','It took me twenty minutes ___ to the store.',['walk','walking','to walk'],2,'It takes/took + 人 + 時間 + to V。'),
+      fill('花費時間','We spent an hour ___ (wait) for the bus.',['waiting'],'人 + spend/spent + 時間 + V-ing。'),
+      choice('閱讀','This coat is cheap. However, you already have two coats. however 表達什麼？',['補充一個同類例子','轉折，帶出不一定要買的理由','總結大衣今天特價'],1,'however 標記轉折，指出價格之外還有一個要考慮的條件。')
+    ]
+  },
+  r3: {
+    label:'Review III', title:'規劃一趟週末採買', en:'Plan a weekend trip', theme:'lilac', context:'讀懂路線與價目表，寫一則同學照著走、買得起的英語訊息。',
+    home:['路線規劃','預算試算','綜合表達'],
+    listening:{
+      title:'出發前的一通電話', setup:'兩位同學要到市集買活動用品。先預測你要聽到的三種資料：交通方式、時間、預算。',
+      lines:[line('Lena','Are we going to walk to the weekend market?'),line('Tom','Let’s take the bus. It takes fifteen minutes. We can meet at the station at ten.'),line('Lena','Good idea. I’m going to buy a cap. I can spend up to three hundred dollars.'),line('Tom','Okay. The market is next to the post office.')],
+      quiz:[choice('聽力','他們決定怎麼去市集？',['搭公車','步行','搭火車'],0,'Tom 回答 Let’s take the bus. 關鍵字是 take the bus。'),choice('聽力','兩人約幾點在車站碰面？',['9 點','10 點','10 點 15 分'],1,'meet at the station at ten 是碰面時間。fifteen minutes 是車程。'),choice('聽力','Lena 的帽子預算上限是多少？',['NT$100','NT$200','NT$300'],2,'up to three hundred dollars 表示最多 300 元。')],
+      sound:'跟讀時把交通方式、分鐘數、金額等關鍵字唸清楚，再試著用自己的話重述。',
+      examples:[['Let’s take the bus. It takes fifteen minutes.','bus • fifteen minutes'],['I can spend up to three hundred dollars.','three hundred dollars']]
+    },
+    vocabulary:{'路線':[...vocab5['問路與位置'].filter((v)=>['across from','next to','between','turn left','turn right','block'].includes(v[0])),['by bus','搭公車'],['on foot','步行'],['post office','郵局']],'採買':[...vocab6['購物與花費'].filter((v)=>['cost','spend','pay','take','on sale','total','change','at most'].includes(v[0])),['a pair of gloves','一雙手套'],['jeans','牛仔褲'],['cap','有帽舌的帽子']]},
+    patterns:[
+      pattern('路線與交通','How do we get to …? / go … by … / It takes …',['We','will go there by bus.','It takes 15 minutes.'],'我們會搭公車去。車程需要 15 分鐘。','用 by bus 表示方式，用 It takes 說明耗時。'),
+      pattern('辨認主詞、時間與金額','物品 cost 金額 | 人 pay 金額 for 物品 | 人 spend 金額 on 物品',['The cap','costs','NT$180.'],'那頂帽子售價 180 元。','I’ll spend NT$180 on the cap. 也可以說 I’ll pay NT$180 for the cap.'),
+      pattern('時間的兩種說法','It takes + 人 + 時間 + to V | 人 + spend + 時間 + V-ing',['I','spent 15 minutes','waiting for the bus.'],'我等公車等了 15 分鐘。','同一句可改寫為 It took me 15 minutes to get to the market. 可用來說明抵達市集花了多久。'),
+      pattern('說明計畫與不買的理由','be going to / will + 原形動詞；because + 理由',['I','am going to buy a cap','because it’s sunny.'],'我打算買頂帽子，因為天氣晴朗。','加上時間、地點或金額，對方才知道怎麼行動。')
+    ],
+    practice:[
+      choice('花費動詞','The gloves ___ me NT$120 yesterday.',['spent','paid','cost'],2,'物品作主詞，花的是金錢，用 cost。'),
+      fill('花費動詞','I paid for my cap ___ card.',['by'],'by card = 刷卡。'),
+      choice('花費動詞','It ___ us 18 minutes to get to the market last Saturday.',['took','spent','paid'],0,'It + took + 人 + 時間 + to V。'),
+      fill('花費動詞','Ava spent half an hour ___ (look) for a coat.',['looking'],'spend + 時間 + V-ing。'),
+      order('資訊轉述','重組句子：市集在郵局旁邊。',['The market','is','next to','the post office.'],'next to 表示在旁邊。'),
+      choice('計畫','We’re ___ buy a pair of gloves tomorrow.',['go to','going to','will'],1,'We’re = We are，後面接 going to + 原形。')
+    ],
+    reading:{
+      title:'Saturday Market Plan', strategy:'先閱讀訊息，再找表格中的搭車時間與費用。把交通費和商品價格合計，檢查是否符合兩項限制。',
+      paragraphs:[
+        'Hey, Chris! Let’s go to the Saturday market. We can meet at the station. The market is next to the post office on Pine Street. We must get there within 20 minutes. We each have NT$250 for a one-way trip and one item. You already have a warm coat, but you still need gloves for the school trip.'
+      ],
+      tables:[
+        {caption:'Getting to the market', columns:['Way','Time','One-way fare'],rows:[['On foot','25 min','NT$0'],['Bus 12','15 min','NT$30'],['Taxi','10 min','NT$170']]},
+        {caption:'What’s on sale?', columns:['Item','Price'], rows:[['A cap','NT$180'],['A pair of gloves','NT$120'],['A coat','NT$420']]}
+      ],
+      quiz:[choice('資訊整合','要在 20 分鐘內抵達並買到手套，哪個計畫符合 NT$250 預算？',['步行＋手套','搭計程車＋手套','搭 12 號公車＋手套'],2,'搭公車 15 分鐘，交通加手套共 NT$150。步行要 25 分鐘，搭計程車加手套要 NT$290。'),choice('資訊整合','市集在哪裡？',['在 Pine Street 的郵局旁','在車站裡','在郵局對面'],0,'next to the post office on Pine Street 同時說明了街名與相對位置。'),fill('資訊整合','搭 12 號公車並買手套後，還剩多少？請填數字。',['100'],'NT$250 − NT$30 − NT$120 = NT$100。')]
+    },
+    task:{
+      title:'把出門計畫發給同學', intro:'根據市集訊息與表格，寫一則同學可以照著做的短訊。', goal:'用 4 至 5 句寫明哪天出發、如何到市集、多久、買什麼與總花費。寫完以兩人一組，一人照稿邀約，另一人追問 How long? 或 How much?',
+      frame:'We’re going to ___. Let’s go by ___. It will take ___. I’ll buy ___. We’ll spend ___ in total.',
+      model:'We’re going to the market on Saturday. Let’s go by bus. It will take 15 minutes. I’ll buy a pair of gloves. I’ll spend NT$150 in total.',
+      checks:['我寫清楚交通、分鐘數和目的地。','我用正確的量詞寫出要買的衣物。','我用了至少一種花費動詞，而且金額與表格一致。']
+    },
+    challenge:[
+      fill('字詞','To reach the market, turn ___（左）at the bank.',['left'],'turn left 表示左轉。'),
+      choice('字詞','We need a pair of ___ for our hands.',['glasses','gloves','shorts'],1,'gloves 是手套，glasses 是眼鏡。'),
+      choice('交通與位置','The bus stop is across from the school. 哪一個描述正確？',['It is on the other side of the street.','It is inside the school.','It is behind the school.'],0,'across from 說明在對面。'),
+      fill('交通與位置','We are going to the station ___ foot.',['on'],'步行用 on foot。'),
+      order('問路句型','重組句子：我們要怎麼到市集？',['How do we','get to','the market','from here?'],'How do we get to + 地點 + from here?'),
+      choice('未來式','It’s already on our calendar. We ___ the night market next Saturday.',['went to','are going to visit','going visit'],1,'行事曆上已有安排，這裡用 are going to + 原形動詞 visit。'),
+      fill('花費金錢','I spent NT$200 ___ a pair of shorts.',['on'],'spend + 金額 + on + 物品。'),
+      choice('花費金錢','How much ___ the cap cost yesterday?',['is','does','did'],2,'yesterday 搭配 did，後面用原形 cost。'),
+      choice('花費金錢','Which has the same meaning as “I paid NT$120 for the gloves”?',['It took me 120 minutes to find the gloves.','The gloves cost me NT$120.','I spent NT$120 on the cap.'],1,'paid … for … 和物品作主詞的 cost 表達相同價格。'),
+      fill('花費時間','It ___ (take) us ten minutes to walk there yesterday.',['took'],'It took + 人 + 時間 + to V。'),
+      choice('資訊整合','公車 NT$30，帽子 NT$180，你有 NT$250。怎麼描述買完搭車後的餘額？',['I’ll have NT$40 left.','I’ll have NT$70 left.','I’ll have NT$30 left.'],0,'250 − 30 − 180 = 40。'),
+      choice('情境溝通','店員說 How would you like to pay? 你要付現。',['Twenty minutes, please.','I’ll wear a cap.','In cash, please.'],2,'in cash 表示現金付款。')
+    ]
+  }
+};
+
+
+const main = document.querySelector('#main');
+const announcer = document.querySelector('#announcer');
+const storageKey = 'english-life-lab-8a-v1';
+const steps = [
+  {id:'listen', title:'情境聽說', short:'先聽情境', subtitle:'先看問題，聽出關鍵字，再打開逐字稿跟讀。'},
+  {id:'words', title:'單字與片語', short:'記住字詞', subtitle:'先回想意思，再翻卡確認。想練拼字時，選一組字詞開始自測。'},
+  {id:'grammar', title:'句型與文法', short:'用句型造句', subtitle:'看例句怎麼組合，再做填空、辨析和重組。'},
+  {id:'apply', title:'閱讀與應用', short:'讀懂並運用', subtitle:'讀文本找線索，再把學過的英語用在生活任務裡。'},
+  {id:'check', title:'精熟挑戰', short:'檢核再練', subtitle:'完成 12 題混合練習。看解析，並把還不熟的題目再做一次。'}
+];
+const entries = Object.entries(units);
+const checkMinimum = 0.8;
+const fixedQuizzes = new Map();
+const problems = new Map();
+const runs = new Map();
+const wordViews = {};
+let route = {};
+let storageError = false;
+let speechRun = 0;
+let toastTimer;
+let state = {best:{},misses:{},recalled:{},drafts:{},last:null};
+
+try {
+  const previous = JSON.parse(localStorage.getItem(storageKey));
+  if (previous && typeof previous === 'object') {
+    for (const field of ['best','misses','recalled','drafts']) {
+      if (previous[field] && typeof previous[field] === 'object') state[field] = previous[field];
+    }
+    if (typeof previous.last === 'string') state.last = previous.last;
+  }
+} catch {
+  storageError = true;
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+  } catch {
+    storageError = true;
+  }
+}
+
+function safe(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  })[character]);
+}
+
+function audioButton(text, label = '聽發音') {
+  return `<button class="icon-btn" type="button" data-speak="${safe(text)}">${label}</button>`;
+}
+
+function niceText(value) {
+  return String(value).normalize('NFKC').trim().toLowerCase().replace(/[‘’]/g,"'")
+    .replace(/[‐‑–—]/g,'-').replace(/[.!?,。！？]+$/,'').replace(/\s+/g,' ').trim();
+}
+
+function notice(message) {
+  announcer.textContent = '';
+  window.setTimeout(() => { announcer.textContent = message; }, 10);
+}
+
+function audioNotice(message) {
+  const toast = document.querySelector('#audio-status');
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => { toast.hidden = true; }, 6800);
+}
+
+function speak(texts, rate = 0.88) {
+  const synthesis = window.speechSynthesis;
+  if (!synthesis || !window.SpeechSynthesisUtterance) {
+    audioNotice('這個瀏覽器沒有英語朗讀功能，可以打開逐字稿閱讀。');
+    return;
+  }
+  const token = ++speechRun;
+  synthesis.cancel();
+  const voices = synthesis.getVoices();
+  const localVoices = voices.filter((voice) => /^en[-_]/i.test(voice.lang) && voice.localService);
+  const primary = localVoices.find((voice) => voice.lang === 'en-US') ?? localVoices[0];
+  const secondary = localVoices.find((voice) => voice.lang === 'en-US' && voice.voiceURI !== primary?.voiceURI);
+  const clips = Array.isArray(texts) ? texts : [texts];
+  const next = (index) => {
+    if (index >= clips.length || token !== speechRun) return;
+    const clip = new SpeechSynthesisUtterance(clips[index].replace(/NT\$(\d+)/g,'$1 N T dollars'));
+    clip.rate = rate;
+    clip.lang = 'en-US';
+    const voice = index % 2 ? secondary ?? primary : primary;
+    if (voice) clip.voice = voice;
+    clip.onend = () => next(index + 1);
+    clip.onerror = (event) => {
+      if (token === speechRun && !['interrupted','canceled'].includes(event.error)) {
+        audioNotice('這台裝置暫時無法朗讀。請開啟逐字稿，或確認系統已啟用英文語音。');
+      }
+    };
+    synthesis.speak(clip);
+  };
+  next(0);
+}
+
+function stopAudio() {
+  speechRun += 1;
+  window.speechSynthesis?.cancel();
+}
+
+function register(unitId, stepId, questions) {
+  const key = `${unitId}/${stepId}`;
+  const bank = questions.map((question,index) => {
+    const item = {...question, unitId, id:`${key}/${index}`};
+    problems.set(item.id,item);
+    return item;
+  });
+  fixedQuizzes.set(key, bank);
+}
+
+const wordBanks = {};
+for (const [id,unit] of entries) {
+  register(id,'listen',unit.listening.quiz);
+  register(id,'grammar',unit.practice);
+  register(id,'apply',unit.reading.quiz);
+  register(id,'check',unit.challenge);
+  wordBanks[id] = Object.entries(unit.vocabulary).flatMap(([group, words]) => words.map(([term,meaning,example],index) => {
+    const key = `${id}/words/${group}/${index}`;
+    const item = {
+      ...fill('單字拼寫', `請拼出英文。${meaning}`, [term],
+        example ? `${term} 的意思是「${meaning}」。例句：${example}` : `${term} 的意思是「${meaning}」。`),
+      id:key, unitId:id, term, meaning, example, group
+    };
+    problems.set(key,item);
+    return item;
+  }));
+  wordViews[id] = {group:'',query:'',index:0,flipped:false,quizKey:null};
+}
+
+function best(key) {
+  return state.best[key] ?? {score:0,total:0};
+}
+
+function completed(id, stepId) {
+  if (stepId === 'words') return wordBanks[id].length > 0 && wordBanks[id].filter((word) => state.recalled[word.id]).length === wordBanks[id].length;
+  const result = best(`${id}/${stepId}`);
+  return result.total > 0 && result.score / result.total >= checkMinimum;
+}
+
+function stageCount(id) {
+  return steps.filter((step) => completed(id,step.id)).length;
+}
+
+function updatedBadges() {
+  const count = document.querySelector('[data-unit-count]');
+  if (!count) return;
+  const total = stageCount(route.id);
+  count.textContent = `${total} / ${steps.length} 項達標`;
+  const meter = document.querySelector('.unit-head meter');
+  meter.value = total;
+  meter.textContent = String(total);
+  for (const indicator of document.querySelectorAll('.step-done')) {
+    indicator.hidden = !completed(route.id,indicator.dataset.step);
+  }
+}
+
+function urlFor(id, step = 'listen') {
+  return `#${id}/${step}`;
+}
+
+function pathParts() {
+  const [id, step] = location.hash.slice(1).split('/');
+  if (Object.hasOwn(units,id)) return {id, step:steps.some((item) => item.id === step) ? step : steps[0].id};
+  return {id:['teacher','progress','mistakes'].includes(id) ? id : 'home',step:null};
+}
+
+function heading(text,subtitle) {
+  return `<h2 id="stage-heading">${text}</h2><p class="lead">${subtitle}</p>`;
+}
+
+function homePage() {
+  const said = state.last && /^#(?:u5|u6|r3)\/(?:listen|words|grammar|apply|check)$/.test(state.last);
+  return `
+    <section class="hero" aria-labelledby="home-heading">
+      <div>
+        <p class="kicker">國二上・翰林 iEnglish</p>
+        <h1 id="home-heading">把英文用在<br>每天的生活</h1>
+        <p>從問路搭車到購物做計畫，練到能自己開口、讀懂訊息，也寫得出答案。</p>
+        <div class="actions"><a class="btn" href="${said ? safe(state.last) : '#u5/listen'}">${said ? '繼續上次進度' : '從 Unit 5 開始'}</a></div>
+      </div>
+      <div class="ticket" aria-label="本期任務：從車站出發，前往週末市集">
+        <div class="ticket-header"><span>週末採買任務</span><span lang="en">WEEKEND PASS</span></div>
+        <div class="ticket-main">
+          <div class="ticket-rail" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="ticket-copy" lang="en">
+            <div><strong>Train Station</strong><span>How do we get there?</span></div>
+            <div><strong>Weekend Market</strong><span>How much will we spend?</span></div>
+          </div>
+        </div>
+        <div class="ticket-footer"><span lang="en">15 MIN BY BUS</span><span lang="en">NT$250 BUDGET</span></div>
+      </div>
+    </section>
+    <section aria-labelledby="course-heading">
+      <div class="section-head"><h2 id="course-heading">選擇學習任務</h2></div>
+      <div class="cards">
+        ${entries.map(([id,unit]) => `<a class="unit-card ${unit.theme}" href="${urlFor(id)}">
+          <div class="unit-top"><span>${unit.label}</span><span>${stageCount(id)} / 5 項達標</span></div>
+          <div class="unit-body"><h3>${unit.title}</h3><span lang="en" class="en-title">${unit.en}</span>
+          <p>${unit.context}</p><div class="tags">${unit.home.map((skill) => `<span class="tag">${skill}</span>`).join('')}</div>
+          <span class="card-link">進入單元</span></div></a>`).join('')}
+      </div>
+      <ol class="path-strip" aria-label="每單元建議學習順序">
+        ${steps.map((step,index) => `<li>${index + 1}. ${step.short}</li>`).join('')}
+      </ol>
+    </section>`;
+}
+
+function unitPage(id, stepId) {
+  const unit = units[id];
+  const step = steps.find((item) => item.id === stepId);
+  const next = steps[steps.indexOf(step)+1];
+  const count = stageCount(id);
+  const pages = {listen:listeningPage,words:vocabPage,grammar:grammarPage,apply:applyPage,check:challengePage};
+  return `
+    <div class="unit-head ${unit.theme}">
+      <div><p class="kicker">${unit.label} · <span lang="en">${unit.en}</span></p><h1>${unit.title}</h1><p>${unit.context}</p></div>
+      <div class="unit-count"><span data-unit-count>${count} / 5 項達標</span><br><meter min="0" max="5" value="${count}" aria-label="本單元達標項目">${count}</meter></div>
+    </div>
+    <div class="unit-layout">
+      <aside>
+        <nav class="step-nav" aria-label="本單元學習步驟">
+          ${steps.map((item,index) => `<a href="${urlFor(id,item.id)}" ${stepId === item.id ? 'aria-current="step"' : ''}><span class="step-num">${index + 1}</span><span>${item.title}</span><span class="step-done" data-step="${item.id}" ${completed(id,item.id) ? '' : 'hidden'} aria-label="已達標">✓</span></a>`).join('')}
+        </nav>
+        <nav class="unit-switch" aria-label="切換其他單元">${entries.filter(([other]) => other !== id).map(([other,item]) => `<a href="${urlFor(other)}">${item.label}</a>`).join('')}</nav>
+      </aside>
+      <section class="stage" aria-labelledby="stage-heading">
+        ${heading(step.title,step.subtitle)}
+        ${pages[stepId](id,unit)}
+        <div class="actions vertical-gap">${next ? `<a class="btn secondary" href="${urlFor(id,next.id)}">下一站 · ${next.title}</a>` : '<a class="btn secondary" href="#progress">查看我的學習</a>'}</div>
+      </section>
+    </div>`;
+}
+
+function listeningPage(id,unit) {
+  const {listening} = unit;
+  return `
+    <div class="panel">
+      <h3>${listening.title}</h3><p>${listening.setup}</p>
+      <div class="actions"><button class="btn" type="button" data-dialogue="normal">播放對話</button><button class="btn secondary" type="button" data-dialogue="slow">慢速播放</button><button class="icon-btn" type="button" data-stop>停止</button></div>
+      <details><summary>打開逐字稿，逐句跟讀</summary>
+        <ul class="dialogue">${listening.lines.map(({name,text}) => `<li><b lang="en">${name}</b><span><span lang="en">${safe(text)}</span> ${audioButton(text,'聽這句')}</span></li>`).join('')}</ul>
+      </details>
+    </div>
+    ${slot('main')}
+    <div class="panel panel-quiet vertical-gap">
+      <h3>跟讀與口說</h3><p>${listening.sound}</p>
+      <ul class="example-pair">${listening.examples.map(([text,sound]) => `<li><span><span lang="en">${safe(text)}</span><strong>${sound}</strong></span>${audioButton(text,'聽這句')}</li>`).join('')}</ul>
+      <p class="subtle">先跟讀一次，再自己說一次。也可以找同學交換角色。</p>
+    </div>`;
+}
+
+function vocabPage(id,unit) {
+  const view = wordViews[id];
+  return `<div class="panel">
+    <h3>單字卡 <span class="tag">${wordBanks[id].length} 個字詞</span></h3>
+    <div class="vocab-toolbar">
+      <label><span class="form-label">依主題選卡</span><select class="input" id="word-group"><option value="">全部字詞</option>${Object.keys(unit.vocabulary).map((group) => `<option ${group === view.group ? 'selected' : ''}>${group}</option>`).join('')}</select></label>
+      <label><span class="form-label">搜尋單字或中文</span><input class="input" id="word-search" type="search" autocomplete="off" value="${safe(view.query)}" placeholder="輸入要找的字詞"></label>
+    </div>
+    <div id="word-card"></div>
+  </div>${slot('main')}`;
+}
+
+function selectedWords() {
+  const {id} = route;
+  const view = wordViews[id];
+  const query = niceText(view.query);
+  return wordBanks[id].filter((item) => (!view.group || item.group === view.group) &&
+    (!query || niceText(item.term).includes(query) || niceText(item.meaning).includes(query)));
+}
+
+function paintWord() {
+  const view = wordViews[route.id];
+  const items = selectedWords();
+  const target = document.querySelector('#word-card');
+  if (!items.length) {
+    target.innerHTML = '<p class="vertical-gap subtle">找不到符合的字詞，請試試其他關鍵字或主題。</p>';
+    return;
+  }
+  view.index = Math.min(Math.max(0,view.index),items.length - 1);
+  const item = items[view.index];
+  const count = wordBanks[route.id].filter((word) => state.recalled[word.id]).length;
+  const recalled = state.recalled[item.id];
+  target.innerHTML = `<div class="vocab-card">
+    <div class="vocab-view">
+      <span class="tag">${item.group}</span>
+      <p class="word" lang="en">${safe(item.term)}</p>
+      ${view.flipped ? `<p>${safe(item.meaning)}</p>${item.example ? `<p class="word-example"><span lang="en">${safe(item.example)}</span> ${audioButton(item.example,'聽例句')}</p>` : ''}` : '<p class="subtle">先想想這個字的意思。</p>'}
+    </div>
+    <div class="actions">${audioButton(item.term)}<button class="btn secondary" type="button" data-flip aria-expanded="${view.flipped}">${view.flipped ? '隱藏解釋' : '翻卡看解釋'}</button>${recalled ? '<span class="tag">曾正確拼出</span>' : ''}</div>
+    <div class="vocab-steps"><div class="actions">
+      <button class="icon-btn" type="button" data-word-delta="-1" ${view.index === 0 ? 'disabled' : ''}>上一張</button>
+      <span aria-live="polite">${view.index + 1} / ${items.length}</span><button class="icon-btn" type="button" data-word-delta="1" ${view.index + 1 === items.length ? 'disabled' : ''}>下一張</button>
+    </div><span class="subtle">全單元拼對 ${count} / ${wordBanks[route.id].length}</span></div>
+    <button class="btn" type="button" data-start-words>練習這組字詞（最多 8 題）</button>
+  </div>`;
+}
+
+function grammarPage(id,unit) {
+  return `<div class="patterns">${unit.patterns.map((item) => `
+    <section class="pattern"><h3>${item.title}</h3><p class="rule">${item.rule}</p>
+      <p class="segments" lang="en">${item.parts.map((part) => `<span>${safe(part)}</span>`).join(' ')}</p>
+      <p class="subtle">${item.translation}</p><p>${item.tip}</p>
+      <div class="actions vertical-gap">${audioButton(item.parts.join(' '),'聽例句')}</div>
+    </section>`).join('')}</div>${slot('main')}`;
+}
+
+function townMap() {
+  return `<details><summary>看位置：Pine Street 小地圖</summary>
+    <p><span lang="en">The weekend market is next to the post office, across from the library.</span></p>
+    <div class="session-map"><table>
+      <caption class="sr-only">Pine Street 街區圖</caption>
+      <thead><tr><th scope="col">街道兩側</th><th scope="col">西段</th><th scope="col">東段</th></tr></thead>
+      <tbody><tr><th scope="row">北側</th><td class="location" lang="en">Post Office</td><td class="location" lang="en">Weekend Market</td></tr>
+      <tr><td class="road" colspan="3" lang="en">Pine Street</td></tr>
+      <tr><th scope="row">南側</th><td lang="en">Bus Stop</td><td lang="en">Library</td></tr></tbody>
+    </table></div>
+    </details>`;
+}
+
+function applyPage(id,unit) {
+  const {reading,task} = unit;
+  const draft = state.drafts[id] ?? {text:'',checks:[]};
+  const note = (index) => draft.checks?.includes(index) ? 'checked' : '';
+  return `<div class="panel">
+    <h3 lang="en">${reading.title}</h3><p>${reading.strategy}</p>
+    <div class="read-text" lang="en">${reading.paragraphs.map((paragraph) => `<p>${safe(paragraph).replace(/\b(First|Then|After that|Finally|However|What’s more)\b/g,'<mark>$1</mark>')}</p>`).join('')}</div>
+    ${reading.tables ? `<div class="read-tables" lang="en">${reading.tables.map(({caption,columns,rows}) => `<div class="table-wrap"><table><caption>${caption}</caption><thead><tr>${columns.map((cell) => `<th scope="col">${cell}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}</div>` : ''}
+    ${id === 'r3' ? townMap() : ''}
+  </div>
+  ${slot('main')}
+  <div class="panel panel-quiet vertical-gap">
+    <h3>${task.title}</h3><p>${task.intro}</p><p>${task.goal}</p>
+    <details><summary>看句型提示</summary><p lang="en">${safe(task.frame)}</p></details>
+    <form id="draft-form">
+      <label for="draft-text" class="form-label">寫下我的英文</label>
+      <textarea id="draft-text" class="input" lang="en" maxlength="1600" placeholder="Write your answer here." spellcheck="true">${safe(draft.text)}</textarea>
+      <div class="criteria" aria-label="寫完後自我檢查">${task.checks.map((item,index) => `<label><input type="checkbox" name="criteria" value="${index}" ${note(index)}> ${item}</label>`).join('')}</div>
+      <div class="actions"><button class="btn" type="submit">儲存作答</button><button class="btn secondary" type="button" data-read-draft>聽自己的句子</button><span id="draft-message" class="subtle" role="status">${draft.text ? '已載入上次儲存的作答。' : ''}</span></div>
+    </form>
+    <details><summary>寫完後對照參考作答</summary><p lang="en">${safe(task.model)}</p><p class="subtle">參考自評表檢查內容，也可以請同學讀讀看是否容易理解。</p></details>
+  </div>`;
+}
+
+function challengePage(id) {
+  const result = best(`${id}/check`);
+  return `<div class="panel">
+    <h3>本單元精熟目標</h3><p>12 題答對至少 10 題即達標。每題可看解析，答錯的題目也會加入錯題重練。</p>
+    ${result.total ? `<p class="kicker" data-best>最高 ${result.score} / ${result.total}</p>` : '<p class="kicker" data-best></p>'}
+  </div>${slot('main')}`;
+}
+
+const outlineUrl = 'https://www.naer.edu.tw/upload/1/16/doc/812/%28%E7%99%BC%E5%B8%83%E7%89%88%29%E5%9C%8B%E6%B0%91%E4%B8%AD%E5%B0%8F%E5%AD%B8%E6%9A%A8%E6%99%AE%E9%80%9A%E5%9E%8B%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E5%AD%B8%E6%A0%A1-%E8%AA%9E%E6%96%87%E9%A0%98%E5%9F%9F-%E8%8B%B1%E8%AA%9E%E6%96%87%E8%AA%B2%E7%A8%8B%E7%B6%B1%E8%A6%81.pdf';
+
+function teacherPage() {
+  return `<section class="simple-page">
+    <h1>教材分析與課綱對照</h1>
+    <p class="lead">翰林 iEnglish 國二上，Unit 5、Unit 6、Review III。教材範圍是課本 pp. 91–136。</p>
+    <div class="panel">
+      <h2>從課本到學習任務</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">教材</th><th scope="col">文本與語言重點</th><th scope="col">學生要完成的任務</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">U5<br>pp. 91–112</th><td>倫敦交通與旅館指路對話（pp. 93–94）、交通與地點句型（pp. 95–100）、倫敦遊記與事件順序（pp. 102–105）、語調與聽取細節（pp. 106–108）、邀請訊息與美英用字（pp. 109–112）。</td><td>從交通方式與地標抓線索，解讀路線、排列旅程並寫一則英語路線訊息。</td></tr>
+          <tr><th scope="row">U6<br>pp. 113–133</th><td>購物結帳對話（pp. 115–116）、衣物量詞、未來時間與計畫（pp. 117–122）、時間與金錢的花費句型（pp. 123–124）、快時尚說明文（pp. 125–129）、語調、聽取細節與消費選擇（pp. 130–133）。</td><td>從對話找出品項、金額與付款方式，將工人與環境影響分項筆記，用英語解釋購買選擇。</td></tr>
+          <tr><th scope="row">Review III<br>pp. 134–136</th><td>複習 spend、cost、take、pay；根據對象與天氣選衣物，並在地圖辨識街坊位置。</td><td>比對市集訊息、路線和價目表，在指定時間與預算內做選擇，用短訊說明計畫。</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="panel">
+      <h2>國中英語文第四學習階段</h2>
+      <p><b>英-J-B1</b> 用字詞和句型完成生活溝通，<b>英-J-A2</b> 整理線索與比較資訊，<b>英-J-A1</b> 透過自評和錯題調整練習。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">學習重點</th><th scope="col">活動與可觀察表現</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">聽說<br>1-Ⅳ-4、2-Ⅳ-6、2-Ⅳ-7、2-Ⅳ-8</th><td>在對話聽出方向、價格或計畫，跟讀升降調，再扮演問路者、店員或邀約同學。</td></tr>
+          <tr><th scope="row">字詞、句構與溝通<br>3-Ⅳ-2、3-Ⅳ-6、4-Ⅳ-1、5-Ⅳ-2<br>Ac-Ⅳ-4、Ad-Ⅳ-1、B-Ⅳ-2</th><td>聽辨與拼寫字詞，重組句子，再在路線或採買任務中選用合適句型。</td></tr>
+          <tr><th scope="row">閱讀與推論<br>3-Ⅳ-4、3-Ⅳ-8、3-Ⅳ-12</th><td>掃讀訊息或表格，靠時間詞重排旅程，區分轉折與補充，找出符合預算和時間的方案。</td></tr>
+          <tr><th scope="row">應用與自評<br>4-Ⅳ-5、7-Ⅳ-5</th><td>依情境撰寫指路、採買清單或邀約短訊，依準則自評，再從錯題回顧學習。</td></tr>
+        </tbody>
+      </table></div>
+      <p><a href="${outlineUrl}" target="_blank" rel="noopener noreferrer">國教院《語文領域－英語文課程綱要》</a> · <a href="https://books.hanlin.com.tw/product/1020151" target="_blank" rel="noopener noreferrer">翰林 ｉ英語（2 上）教材資訊</a></p>
+    </div>
+    <div class="panel">
+      <h2>怎麼看精熟紀錄</h2>
+      <p>各站的客觀練習以至少 80% 正確為達標，單字站逐字詞記錄拼寫。12 題挑戰答對至少 10 題達標。口說和自由寫作由學生依準則自評，也可邀請同學互評。</p>
+      <p class="subtle">網站依課本的主題、字詞和句型重編對話、短文、情境任務與題目。朗讀使用瀏覽器支援的英語語音。</p>
+    </div></section>`;
+}
+
+function progressPage() {
+  const misses = missedQuestions().length;
+  return `<section class="simple-page">
+    <h1>我的學習</h1><p class="lead">${storageError ? '目前無法在這個瀏覽器保存紀錄。離開頁面前可以查看本次結果。' : '在同一台裝置與瀏覽器開啟，就能接著練習。'}</p>
+    <div class="panel"><h2>錯題重練</h2><p>${misses ? `目前有 ${misses} 題可以再做一次。每答對一題，就從錯題清單移除。` : '答錯的題目會自動收進這裡。'}</p>
+      <div class="actions"><a class="btn" href="#mistakes">進入錯題重練</a></div></div>
+    <div class="section-head"><h2>各單元進度</h2></div>
+    <div class="report-grid">${entries.map(([id,unit]) => `
+      <article class="unit-card report-card ${unit.theme}">
+        <div class="unit-top"><span>${unit.label}</span><span>${stageCount(id)} / 5 項達標</span></div>
+        <div class="unit-body"><h3>${unit.title}</h3>
+        <ul>${steps.map(({id:step,title}) => {
+          const result = best(`${id}/${step}`);
+          const words = wordBanks[id].filter((word) => state.recalled[word.id]).length;
+          const description = step === 'words' ? `拼對 ${words} / ${wordBanks[id].length}` : result.total ? `最高 ${result.score} / ${result.total}` : '待練習';
+          return `<li><a href="${urlFor(id,step)}">${title}</a><br><span class="subtle">${description}${completed(id,step) ? ' · 已達標' : ''}</span></li>`;
+        }).join('')}
+        <li><a href="${urlFor(id,'apply')}">生活任務</a><br><span class="subtle">${state.drafts[id]?.text ? `已儲存 · 自評 ${state.drafts[id].checks?.length ?? 0} / 3` : '還沒有儲存作答'}</span></li></ul>
+        </div>
+      </article>`).join('')}</div>
+  </section>`;
+}
+
+function missedQuestions() {
+  return Object.keys(state.misses).map((id) => problems.get(id)).filter(Boolean);
+}
+
+function mistakesPage() {
+  const items = missedQuestions();
+  const current = runs.get('mistakes');
+  return `<section class="simple-page"><h1>錯題重練</h1>
+    <p class="lead">用線索想一遍，再作答。答對的題目會從清單移除。</p>
+    ${items.length || current ? slot('main') : '<div class="panel"><p>目前沒有待重練的題目。從單元挑戰開始，看看哪些地方還需要練習。</p><div class="actions"><a class="btn" href="#home">回學習地圖</a></div></div>'}
+  </section>`;
+}
+
+function slot(name) {
+  return `<div data-quiz="${name}" class="quiz"></div>`;
+}
+
+const quizTitles = {listen:'聽力練習',words:'拼字自測',grammar:'句型練習',apply:'閱讀與資料理解',check:'精熟挑戰',mistakes:'重練題目'};
+
+function quizKey() {
+  if (route.id === 'mistakes') return 'mistakes';
+  if (route.step === 'words') return wordViews[route.id].quizKey;
+  return `${route.id}/${route.step}`;
+}
+
+function configureRun(key, items) {
+  return {key,items,index:0,answers:[],order:[],retry:false,finished:false};
+}
+
+function activeRun() {
+  const key = quizKey();
+  if (!key) return null;
+  if (runs.has(key)) return runs.get(key);
+  const items = key === 'mistakes' ? missedQuestions() : fixedQuizzes.get(key);
+  if (!items?.length) return null;
+  const run = configureRun(key,items);
+  runs.set(key,run);
+  return run;
+}
+
+function mix(parts) {
+  const indices = parts.map((_,index) => index);
+  for (let index = indices.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [indices[index],indices[other]] = [indices[other],indices[index]];
+  }
+  if (indices.length > 1 && indices.every((number,index) => number === index)) indices.push(indices.shift());
+  return indices;
+}
+
+function correctText(item) {
+  if (item.type === 'choice') return item.options[item.answer];
+  if (item.type === 'fill') return item.answers[0];
+  return item.parts.join(' ');
+}
+
+function resultsMarkup(run) {
+  const score = run.answers.filter((answer) => answer.correct).length;
+  const missed = run.items.filter((_,index) => !run.answers[index].correct);
+  const distinct = [...new Set(missed.map((item) => item.area))];
+  const total = run.items.length;
+  const target = Math.ceil(total * checkMinimum);
+  const measured = fixedQuizzes.has(run.key) && !run.retry;
+  return `
+    <div class="panel results">
+      <h3 tabindex="-1" data-question>${run.retry ? '本輪錯題複習完成' : '本次練習完成'}</h3>
+      <p class="score">${score} / ${total}</p>
+      ${measured ? `<p>${score >= target ? '已達標！' : `本次達標需答對 ${target} 題。`}</p>` : ''}
+      ${distinct.length ? `<p><b>可以回頭複習</b> ${distinct.join('、')}</p>` : '<p>全數答對。試著不看範例，自己再說或寫一句。</p>'}
+      ${missed.length ? `<ul>${missed.map((question) => `<li>${safe(question.prompt)} <b>${safe(correctText(question))}</b></li>`).join('')}</ul>` : ''}
+      <div class="actions">
+        ${missed.length ? '<button class="btn" type="button" data-retry="wrong">只重練本輪錯題</button>' : ''}
+        ${fixedQuizzes.has(run.key) ? '<button class="btn secondary" type="button" data-retry="all">重新練習整組</button>' : ''}
+        ${route.step === 'words' ? '<button class="btn secondary" type="button" data-start-words>接著練其他字詞</button>' : ''}
+        ${route.id === 'mistakes' ? '<a class="btn secondary" href="#progress">回我的學習</a>' : ''}
+      </div>
+    </div>`;
+}
+
+function questionMarkup(run,item,prior) {
+  if (item.type === 'choice') {
+    return `<div class="options" role="group" aria-label="選擇答案">${item.options.map((option,index) =>
+      `<label class="option"><input type="radio" name="answer" value="${index}" ${prior?.value === String(index) ? 'checked' : ''} ${prior ? 'disabled' : ''}><span>${safe(option)}</span></label>`).join('')}</div>`;
+  }
+  if (item.type === 'fill') {
+    return `<label for="answer-text" class="form-label">輸入答案</label><input id="answer-text" type="text" name="answer" class="input" autocomplete="off" autocapitalize="off" spellcheck="false" value="${safe(prior?.value)}" ${prior ? 'readonly' : ''}>
+      ${item.term && !prior ? `<details><summary>看拼字提示</summary><p>${safe(item.term.slice(0,1))}… · ${item.term.split(' ').length} 個詞</p></details>` : ''}`;
+  }
+  run.orderOptions ??= mix(item.parts);
+  return `<div class="builder" aria-label="可選片段">${run.orderOptions.map((index) => `<button type="button" data-segment="${index}" ${prior || run.order.includes(index) ? 'disabled' : ''} lang="en">${safe(item.parts[index])}</button>`).join('')}</div>
+    <div class="built" lang="en">${run.order.length ? safe(run.order.map((index) => item.parts[index]).join(' ')) : '<span class="subtle" lang="zh-Hant">點選片段組成答案</span>'}</div>
+    ${prior ? '' : '<button class="icon-btn" type="button" data-undo>退回上一步</button>'}`;
+}
+
+function paintQuiz(focus = false) {
+  const target = document.querySelector('[data-quiz]');
+  if (!target) return;
+  const run = activeRun();
+  if (!run) { target.innerHTML = ''; return; }
+  if (run.finished) {
+    target.innerHTML = resultsMarkup(run);
+  } else {
+    const item = run.items[run.index];
+    const answer = run.answers[run.index];
+    const total = run.items.length;
+    const title = quizTitles[route.step ?? 'mistakes'];
+    const feedback = answer ? `<div class="feedback ${answer.correct ? 'good' : 'bad'}" role="status">
+      <strong>${answer.correct ? '正確！' : `正解 · ${safe(correctText(item))}`}</strong>
+      <span class="why">${safe(item.why)}</span></div>` : '';
+    target.innerHTML = `<div class="panel">
+      <div class="quiz-meta"><span>${title} · ${item.area}${route.id === 'mistakes' ? ` · ${units[item.unitId].label}` : ''}</span><span>第 ${run.index + 1} / ${total} 題</span></div>
+      <progress max="${total}" value="${run.index + Number(!!answer)}" aria-label="答題進度"></progress>
+      <h4 tabindex="-1" data-question>${safe(item.prompt)}</h4>
+      <form id="quiz-form" aria-label="作答">${questionMarkup(run,item,answer)}
+        ${feedback}
+        <div class="actions vertical-gap">
+          ${answer ? `<button class="btn" type="button" data-next>${run.index + 1 === total ? '查看練習結果' : '下一題'}</button>` : '<button class="btn" type="submit">檢查答案</button>'}
+          ${item.term && answer ? audioButton(item.term) : ''}
+        </div>
+        <p id="input-message" class="subtle" role="status"></p>
+      </form>
+    </div>`;
+  }
+  if (focus) target.querySelector('[data-question]')?.focus();
+}
+
+function submitQuiz(form) {
+  const run = activeRun();
+  if (!run || run.answers[run.index]) return;
+  const item = run.items[run.index];
+  const value = item.type === 'order' ? run.order.map((index) => item.parts[index]).join(' ') : new FormData(form).get('answer');
+  if (!String(value ?? '').trim() || (item.type === 'order' && run.order.length !== item.parts.length)) {
+    form.querySelector('#input-message').textContent = item.type === 'order' ? '先把全部片段排好。' : '先完成這題的答案。';
+    return;
+  }
+  const expected = item.type === 'fill' ? item.answers : [correctText(item)];
+  const correct = item.type === 'choice' ? Number(value) === item.answer : expected.some((answer) => niceText(value) === niceText(answer));
+  run.answers[run.index] = {correct,value};
+  if (correct) {
+    delete state.misses[item.id];
+    if (item.term) state.recalled[item.id] = true;
+  } else {
+    state.misses[item.id] = true;
+    if (item.term) delete state.recalled[item.id];
+  }
+  save();
+  paintQuiz();
+  document.querySelector('[data-next]')?.focus();
+  updatedBadges();
+  if (route.step === 'words') paintWord();
+}
+
+function nextQuestion() {
+  const run = activeRun();
+  if (!run || !run.answers[run.index]) return;
+  if (run.index + 1 < run.items.length) {
+    run.index += 1;
+    run.order = [];
+    run.orderOptions = null;
+  } else {
+    run.finished = true;
+    const score = run.answers.filter((answer) => answer.correct).length;
+    if (!run.retry && fixedQuizzes.has(run.key) && (score >= best(run.key).score || !best(run.key).total)) {
+      state.best[run.key] = {score,total:run.items.length};
+      const record = document.querySelector('[data-best]');
+      if (record) record.textContent = `最高 ${score} / ${run.items.length}`;
+      save();
+      updatedBadges();
+    }
+  }
+  paintQuiz(true);
+}
+
+function chooseWords() {
+  const items = selectedWords();
+  if (!items.length) {
+    notice('目前沒有符合搜尋條件的字詞。');
+    return;
+  }
+  const view = wordViews[route.id];
+  const key = `${route.id}/words`;
+  const remaining = items.filter((item) => !state.recalled[item.id]);
+  const candidates = remaining.length ? remaining : mix(items).map((index) => items[index]);
+  const picked = candidates.slice(0,8);
+  view.quizKey = key;
+  runs.set(key,configureRun(key,picked));
+  paintQuiz(true);
+  document.querySelector('[data-quiz]')?.scrollIntoView({block:'nearest'});
+}
+
+function retryQuiz(mode) {
+  const run = activeRun();
+  if (!run) return;
+  const items = mode === 'all' ? fixedQuizzes.get(run.key) : run.items.filter((_,index) => !run.answers[index].correct);
+  if (!items?.length) return;
+  const fresh = configureRun(run.key,items);
+  fresh.retry = mode === 'wrong';
+  runs.set(run.key,fresh);
+  paintQuiz(true);
+}
+
+function renderPage(scroll = true) {
+  const nextRoute = pathParts();
+  if (nextRoute.id !== route.id || nextRoute.step !== route.step) stopAudio();
+  if (nextRoute.id === 'mistakes' && route.id !== 'mistakes') runs.delete('mistakes');
+  route = nextRoute;
+  for (const link of document.querySelectorAll('[data-nav]')) {
+    const active = link.dataset.nav === route.id || (link.dataset.nav === 'progress' && route.id === 'mistakes') ||
+      (link.dataset.nav === 'home' && Object.hasOwn(units,route.id));
+    if (active) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  if (route.step) {
+    state.last = urlFor(route.id,route.step);
+    save();
+    main.innerHTML = unitPage(route.id,route.step);
+    if (route.step === 'words') paintWord();
+  } else {
+    const pages = {home:homePage,teacher:teacherPage,progress:progressPage,mistakes:mistakesPage};
+    main.innerHTML = pages[route.id]();
+  }
+  paintQuiz();
+  if (scroll) {
+    window.scrollTo(0,0);
+    main.focus({preventScroll:true});
+  }
+}
+
+main.addEventListener('click',(event) => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const {dataset} = button;
+  if ('speak' in dataset) speak(dataset.speak);
+  else if ('dialogue' in dataset) speak(units[route.id].listening.lines.map((entry) => entry.text), dataset.dialogue === 'slow' ? 0.68 : 0.88);
+  else if ('stop' in dataset) { stopAudio(); notice('已停止播放。'); }
+  else if ('next' in dataset) nextQuestion();
+  else if ('retry' in dataset) retryQuiz(dataset.retry);
+  else if ('startWords' in dataset) chooseWords();
+  else if ('wordDelta' in dataset || 'flip' in dataset) {
+    const view = wordViews[route.id];
+    if ('flip' in dataset) view.flipped = !view.flipped;
+    else {
+      view.index += Number(dataset.wordDelta);
+      view.flipped = false;
+    }
+    paintWord();
+    if ('flip' in dataset) main.querySelector('[data-flip]')?.focus();
+    else {
+      const next = main.querySelector(`[data-word-delta="${dataset.wordDelta}"]:not(:disabled)`);
+      (next ?? main.querySelector('[data-flip]'))?.focus();
+    }
+  } else if ('segment' in dataset || 'undo' in dataset) {
+    const run = activeRun();
+    if ('undo' in dataset) run.order.pop();
+    else run.order.push(Number(dataset.segment));
+    paintQuiz();
+    const next = main.querySelector('[data-segment]:not(:disabled)');
+    if ('undo' in dataset) main.querySelector('[data-undo]')?.focus();
+    else (next ?? main.querySelector('#quiz-form button[type="submit"]'))?.focus();
+    const item = run.items[run.index];
+    notice(run.order.map((index) => item.parts[index]).join(' ') || '請選擇片段。');
+  } else if ('readDraft' in dataset) {
+    const sentence = document.querySelector('#draft-text').value.trim();
+    if (sentence) speak(sentence);
+    else document.querySelector('#draft-message').textContent = '先寫一個句子，再試試朗讀。';
+  }
+});
+
+main.addEventListener('submit',(event) => {
+  event.preventDefault();
+  if (event.target.id === 'quiz-form') submitQuiz(event.target);
+  if (event.target.id === 'draft-form') {
+    const text = document.querySelector('#draft-text').value.trim();
+    const checks = [...event.target.querySelectorAll('[name="criteria"]:checked')].map((checkbox) => Number(checkbox.value));
+    state.drafts[route.id] = {text,checks};
+    save();
+    document.querySelector('#draft-message').textContent = storageError
+      ? '已記錄在這個頁面，瀏覽器目前無法長期保存。'
+      : '已儲存作答與自評。';
+  }
+});
+
+function filterWords(key,value) {
+  const view = wordViews[route.id];
+  view[key] = value;
+  view.index = 0;
+  view.flipped = false;
+  paintWord();
+}
+
+main.addEventListener('change',(event) => {
+  if (event.target.id === 'word-group') filterWords('group',event.target.value);
+});
+main.addEventListener('input',(event) => {
+  if (event.target.id === 'word-search') filterWords('query',event.target.value);
+});
+document.querySelector('.skip').addEventListener('click',(event) => {
+  event.preventDefault();
+  main.focus();
+});
+window.addEventListener('hashchange',() => renderPage());
+renderPage(false);
+
+</script>
+</body>
+</html>
